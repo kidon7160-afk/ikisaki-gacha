@@ -15,10 +15,10 @@ https://kidon7160-afk.github.io/ikisaki-gacha/
 
 ## しくみ
 
-`index.html` だけで動きます。ビルドは要りません。
+`index.html` と `lib` フォルダで動きます。ビルドは要りません。
 
 - お店データ: © OpenStreetMap contributors（Overpass API）
-- 地図: 国土地理院 地理院タイル（淡色地図）
+- 地図: OpenFreeMap © OpenMapTiles Data from OpenStreetMap（配色は `lib/map-style.json`）。使えない環境では国土地理院 地理院タイル（標準地図）
 - 場所の検索: Nominatim、国土地理院 地名検索
 - 予算と写真（任意）: ホットペッパーグルメ Webサービス。APIキーは画面の「条件」から各自で入力します
-- 地図ライブラリ: Leaflet 1.9.4（`LICENSE-leaflet.txt`）
+- 地図ライブラリ: Leaflet 1.9.4、MapLibre GL JS 5.24.2、maplibre-gl-leaflet 0.1.4（ライセンスは `LICENSE-leaflet.txt` と `lib` の中）
