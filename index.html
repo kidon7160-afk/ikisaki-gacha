@@ -975,10 +975,11 @@ const map=L.map('map',{zoomControl:false,attributionControl:true}).setView(area.
 map.attributionControl.setPrefix('Leaflet');
 L.control.zoom({position:'bottomright',zoomInTitle:'拡大',zoomOutTitle:'縮小'}).addTo(map);
 let tileOK=false,plain=null;
-// 色つきの地図（OpenFreeMap）。使えない環境では国土地理院の標準地図に切り替える
+// 色つきの地図（OpenFreeMap）。使えない環境では画像の地図に切り替える
 function plainMap(){
  if(plain)return;
- plain=L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{minZoom:5,maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>'})
+ const web=/^http/.test(location.protocol);
+ plain=L.tileLayer(web?'https://tile.openstreetmap.org/{z}/{x}/{y}.png':'https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{minZoom:5,maxZoom:18,attribution:web?'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>':'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>'})
  .on('tileload',()=>{if(!tileOK){tileOK=true;if($('mapmsg').dataset.t)msg('')}})
  .on('tileerror',()=>{if(!tileOK&&!$('mapmsg').dataset.t)msg('地図の画像を読み込めません。通信を確認して、ページを開き直してください。',1)}).addTo(map);
 }
