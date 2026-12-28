@@ -672,7 +672,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </style>
 <style>
 :root{color-scheme:light;--c:#f4502a;--deep:#b5330f;--tint:#fff1ec;--tint2:#ffdfd5;--ink:#24201f;--mute:#696a73;--fill:#f4f4f6;
---sh:0 1px 2px rgba(20,22,40,.05),0 3px 12px rgba(20,22,40,.09);--glow:0 6px 18px rgba(244,80,42,.32);--sh2:0 2px 4px rgba(20,22,40,.04),0 10px 32px rgba(20,22,40,.13)}
+--sh:0 1px 2px rgba(20,22,40,.05),0 3px 12px rgba(20,22,40,.09);--sh2:0 2px 4px rgba(20,22,40,.04),0 10px 32px rgba(20,22,40,.13)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:#fff;color:var(--ink);font:500 16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
@@ -742,7 +742,7 @@ h1{font-size:clamp(20px,2.2vw,25px);white-space:nowrap}
 #kinds button{height:68px;border-radius:20px;font-weight:700;font-size:13px;padding:0;white-space:nowrap;background:#fff;box-shadow:var(--sh);display:grid;place-content:center;justify-items:center;gap:3px;transition:background-color .18s,box-shadow .18s}
 #kinds svg,#nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #kinds svg{color:var(--c)}
-#kinds button[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:var(--glow);font-size:14px}
+#kinds button[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:var(--sh);font-size:14px}
 #kinds button[aria-pressed=true] svg{color:#fff}
 #sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-top:14px;padding:12px 6px;border-radius:20px;background:#fff;box-shadow:var(--sh);text-align:center}
 #sum small{display:block;font-size:13px;color:var(--mute);line-height:1.4}#sum b{display:block;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
@@ -761,13 +761,13 @@ h1{font-size:clamp(20px,2.2vw,25px);white-space:nowrap}
 #knob{cursor:pointer;transform-box:fill-box;transform-origin:center}
 .shake{animation:shake .14s linear 6}
 @keyframes shake{25%{transform:translate(-3px,1px) rotate(-1deg)}75%{transform:translate(3px,-1px) rotate(1deg)}}
-#go{display:block;width:100%;height:58px;margin-top:16px;border-radius:29px;background:var(--c);color:#fff;font-weight:700;font-size:19px;box-shadow:var(--glow)}
+#go{display:block;width:100%;height:58px;margin-top:16px;border-radius:29px;background:var(--c);color:#fff;font-weight:700;font-size:19px;box-shadow:var(--sh)}
 #go:active:not(:disabled){transform:scale(.98)}
 #go:disabled{background:#e6e6ea;color:#696a73;box-shadow:none}
 #stat{text-align:center;margin:12px 0 0;font-size:15px;color:var(--mute);min-height:26px}
 #fix{justify-content:center;margin-top:10px}
 .btn{min-height:44px;padding:8px 18px;border-radius:22px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
-.btn.main{background:var(--c);color:#fff;font-size:19px;box-shadow:var(--glow);padding-inline:22px}
+.btn.main{background:var(--c);color:#fff;font-size:19px;box-shadow:var(--sh);padding-inline:22px}
 #result{border-radius:24px;padding:22px 20px;margin:16px 0 4px;box-shadow:var(--sh2);scroll-margin-top:calc(31svh + 12px)}
 @media(min-width:700px){#result{scroll-margin-top:12px}}
 #result h2{font-size:23px;overflow-wrap:anywhere}
@@ -783,9 +783,14 @@ section h2{font-size:16px;margin-bottom:10px}
 .chip small{font-weight:500;font-size:13px;color:var(--mute);margin-left:5px}
 .chip[aria-pressed=true],.chip[data-s="1"]{background:var(--tint2);color:var(--deep);box-shadow:none}
 .chip[data-s="1"] small{color:var(--deep)}
-.chip[data-s="-1"]{background:var(--fill);color:var(--mute);box-shadow:none;text-decoration:line-through}
+.chip[data-s="-1"]{background:var(--fill);color:var(--mute);box-shadow:none}.chip[data-s="-1"] span{text-decoration:line-through}
+.chip i{font-style:normal;font-size:13px;margin-right:7px;padding:2px 8px;border-radius:10px;background:#fff}
 #bv{float:right;font-size:16px}
-#budget{width:100%;height:44px;accent-color:var(--c);margin:0}
+#budget{display:block;width:calc(100%*8/9 + 16px);height:40px;accent-color:var(--c);margin:0 0 0 calc(100%/18 - 8px)}
+#ticks{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+#ticks button{position:relative;height:44px;padding:8px 0 0;font-size:13px;line-height:1.25;color:var(--mute);text-align:center;display:flex;justify-content:center;align-items:flex-start;white-space:pre-line}
+#ticks button::before{content:"";position:absolute;top:0;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#c9c9d0}
+#ticks [aria-pressed=true]{color:var(--deep);font-weight:700}#ticks [aria-pressed=true]::before{background:var(--c)}
 .check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;font-size:15px;margin-top:8px;cursor:pointer}
 .check input{width:22px;height:22px;accent-color:var(--c)}
 #hist{list-style:none;margin:0;padding:6px;border-radius:20px}
@@ -894,9 +899,9 @@ dialog::backdrop{background:rgba(29,29,34,.4)}
   </div>
   <div id="vCond" hidden>
   <section><h2>範囲の広さ</h2><div class="chips" id="radii"></div><p class="hint" id="areaHint"></p></section>
-  <section><h2><label for="budget">予算（1人）</label><output id="bv" for="budget"></output></h2><input id="budget" type="range" min="0" max="8" step="1"><p class="hint" id="budHint"></p></section>
+  <section><h2><label for="budget">予算（1人）</label><output id="bv" for="budget"></output></h2><input id="budget" type="range" min="0" max="8" step="1"><div id="ticks" role="group" aria-label="予算の目盛り"></div><p class="hint" id="budHint"></p></section>
   <section><h2>いまの気分</h2><div class="chips" id="moods"></div><p class="hint">気分に合うお店が出やすくなります。</p></section>
-  <section><h2>好み</h2><div class="chips" id="genres"></div><p class="hint">1回押すと「好き」で出やすく、もう1回押すと「なし」で出なくなります。</p>
+  <section><h2>好み</h2><div class="chips" id="genres"></div><p class="hint">押すたびに「好き（出やすい）」→「なし（出ない）」→「ふつう」と切り替わります。数字はお店の数です。</p>
    <label class="check"><input type="checkbox" id="nochain">チェーン店は出さない</label></section>
   <details><summary>予算を正確にする（ホットペッパー連携）</summary>
    <p class="hint">リクルートWEBサービスで無料のAPIキーを取り、ここに貼ると、お店ごとの予算・写真・営業時間が使えます。キーはこの端末のブラウザにだけ保存されます。</p>
@@ -1144,11 +1149,12 @@ function render(){
  const cnt={};base().forEach(s=>cnt[s.genre]=(cnt[s.genre]||0)+1);
  for(const g in S.taste)if(S.taste[g]&&!(g in cnt)&&shops.some(s=>s.genre===g&&s.kinds.includes(S.kind)))cnt[g]=0;
  const gs=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
- $('genres').innerHTML=gs.length?gs.map(([g,n])=>{const t=S.taste[g]||0;return`<button class="chip" data-g="${g}" data-s="${t}" aria-label="${g} ${n}件 ${t===1?'好き':t===-1?'なし':'ふつう'}">${g}<small>${n}</small></button>`}).join(''):'<p class="hint">お店が見つかると、ここにジャンルが並びます。</p>';
- $('budget').value=S.budget;const b=BUDGETS[S.budget];$('bv').textContent=b===Infinity?'気にしない':yen(b)+'まで';$('budget').setAttribute('aria-valuetext',$('bv').textContent);
+ $('genres').innerHTML=gs.length?gs.map(([g,n])=>{const t=S.taste[g]||0;return`<button class="chip" data-g="${g}" data-s="${t}" aria-label="${g} ${n}件 ${t===1?'好き':t===-1?'なし':'ふつう'}">${t?`<i>${t===1?'好き':'なし'}</i>`:''}<span>${g}</span><small>${n}</small></button>`}).join(''):'<p class="hint">お店が見つかると、ここにジャンルが並びます。</p>';
+ $('budget').value=S.budget;const b=BUDGETS[S.budget];$('bv').textContent=b===Infinity?'上限なし':yen(b)+'まで';$('ticks').innerHTML=BUDGETS.map((v,i)=>`<button data-b="${i}" aria-pressed="${S.budget===i}" aria-label="${v===Infinity?'上限なし':yen(v)+'まで'}">${v===Infinity?'上限\nなし':v.toLocaleString('ja-JP')}</button>`).join('');
+ $('budget').setAttribute('aria-valuetext',$('bv').textContent);
  $('budHint').textContent=hpNote||(shops.some(s=>!s.est)?'ホットペッパーに載っているお店は実際の予算、それ以外はジャンルごとの目安で絞ります。':'ジャンルごとの目安の金額で絞っています。お店ごとの値段ではありません。');
  $('nochain').checked=S.nochain;$('hpc').hidden=!S.key;
- $('sum').innerHTML=[['範囲',area.poly?'囲んだ範囲':RADII.find(x=>x[0]===S.r)?.[1]],['予算',b===Infinity?'気にしない':'〜'+yen(b)],['気分',MOODS.find(m=>m[0]===S.mood)[1]]].map(x=>`<span><small>${x[0]}</small><b>${x[1]}</b></span>`).join('');
+ $('sum').innerHTML=[['範囲',area.poly?'囲んだ範囲':RADII.find(x=>x[0]===S.r)?.[1]],['予算',b===Infinity?'上限なし':'〜'+yen(b)],['気分',MOODS.find(m=>m[0]===S.mood)[1]]].map(x=>`<span><small>${x[0]}</small><b>${x[1]}</b></span>`).join('');
  const n=pool().length,where=area.poly?'囲んだ範囲':area.label+'のまわり',kn=KINDS.find(k=>k[0]===S.kind)[1];
  $('cnt').textContent=state==='ok'?`${n}件`:state==='load'?'読み込み中':'0件';
  $('go').disabled=busy||state!=='ok'||!n;
@@ -1355,6 +1361,7 @@ const on=(id,k,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest(`
 on('kinds','k',v=>{S.kind=v;$('go').textContent='ガチャをまわす';render()});
 on('moods','m',v=>{S.mood=v;render()});
 on('genres','g',v=>{S.taste[v]={0:1,1:-1,'-1':0}[S.taste[v]||0];render()});
+on('ticks','b',v=>{S.budget=+v;render()});
 on('radii','r',v=>{S.r=+v;keep();setArea({...area,poly:null})});
 on('hist','i',v=>show(hist[v],true));
 on('hist','x',v=>{const[h]=hist.splice(v,1);if(h.id===cur){cur=null;$('result').hidden=true}save('hist',hist);drawPins();render()});
