@@ -786,11 +786,8 @@ section h2{font-size:16px;margin-bottom:10px}
 .chip[data-s="-1"]{background:var(--fill);color:var(--mute);box-shadow:none}.chip[data-s="-1"] span{text-decoration:line-through}
 .chip i{font-style:normal;font-size:13px;margin-right:7px;padding:2px 8px;border-radius:10px;background:#fff}
 #bv{float:right;font-size:16px}
-#budget{display:block;width:calc(100%*8/9 + 16px);height:40px;accent-color:var(--c);margin:0 0 0 calc(100%/18 - 8px)}
-#ticks{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
-#ticks button{position:relative;height:44px;padding:8px 0 0;font-size:13px;line-height:1.25;color:var(--mute);text-align:center;display:flex;justify-content:center;align-items:flex-start;white-space:pre-line}
-#ticks button::before{content:"";position:absolute;top:0;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#c9c9d0}
-#ticks [aria-pressed=true]{color:var(--deep);font-weight:700}#ticks [aria-pressed=true]::before{background:var(--c)}
+#budget{display:block;width:100%;height:40px;accent-color:var(--c);margin:0}
+#ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);line-height:1.4}
 .check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;font-size:15px;margin-top:8px;cursor:pointer}
 .check input{width:22px;height:22px;accent-color:var(--c)}
 #hist{list-style:none;margin:0;padding:6px;border-radius:20px}
@@ -887,7 +884,7 @@ dialog::backdrop{background:rgba(29,29,34,.4)}
     <text x="90" y="231" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="'Zen Kaku Gothic New','Hiragino Sans',sans-serif">1回0円</text>
     <rect id="chute" x="50" y="248" width="80" height="42" rx="14" fill="#c93c18"/>
     <circle cx="198" cy="249" r="42" fill="#fff" filter="url(#ks)"/>
-    <g id="knob"><circle cx="198" cy="249" r="36" fill="#fff"/><rect x="188" y="217" width="20" height="64" rx="10" fill="#1d1d22"/></g>
+    <g id="knob"><circle cx="198" cy="249" r="36" fill="#fff"/><rect x="188" y="217" width="20" height="64" rx="10" fill="#f4502a"/></g>
    </svg>
   </div></div>
   <button id="go">ガチャをまわす</button>
@@ -899,7 +896,7 @@ dialog::backdrop{background:rgba(29,29,34,.4)}
   </div>
   <div id="vCond" hidden>
   <section><h2>範囲の広さ</h2><div class="chips" id="radii"></div><p class="hint" id="areaHint"></p></section>
-  <section><h2><label for="budget">予算（1人）</label><output id="bv" for="budget"></output></h2><input id="budget" type="range" min="0" max="8" step="1"><div id="ticks" role="group" aria-label="予算の目盛り"></div><p class="hint" id="budHint"></p></section>
+  <section><h2><label for="budget">予算（1人）</label><output id="bv" for="budget"></output></h2><input id="budget" type="range" min="0" max="8" step="1"><div id="ticks" aria-hidden="true"><span>500円</span><span>8,000円以上</span></div><p class="hint" id="budHint"></p></section>
   <section><h2>いまの気分</h2><div class="chips" id="moods"></div><p class="hint">気分に合うお店が出やすくなります。</p></section>
   <section><h2>好み</h2><div class="chips" id="genres"></div><p class="hint">押すたびに「好き（出やすい）」→「なし（出ない）」→「ふつう」と切り替わります。数字はお店の数です。</p>
    <label class="check"><input type="checkbox" id="nochain">チェーン店は出さない</label></section>
@@ -1150,8 +1147,7 @@ function render(){
  for(const g in S.taste)if(S.taste[g]&&!(g in cnt)&&shops.some(s=>s.genre===g&&s.kinds.includes(S.kind)))cnt[g]=0;
  const gs=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
  $('genres').innerHTML=gs.length?gs.map(([g,n])=>{const t=S.taste[g]||0;return`<button class="chip" data-g="${g}" data-s="${t}" aria-label="${g} ${n}件 ${t===1?'好き':t===-1?'なし':'ふつう'}">${t?`<i>${t===1?'好き':'なし'}</i>`:''}<span>${g}</span><small>${n}</small></button>`}).join(''):'<p class="hint">お店が見つかると、ここにジャンルが並びます。</p>';
- $('budget').value=S.budget;const b=BUDGETS[S.budget];$('bv').textContent=b===Infinity?'上限なし':yen(b)+'まで';$('ticks').innerHTML=BUDGETS.map((v,i)=>`<button data-b="${i}" aria-pressed="${S.budget===i}" aria-label="${v===Infinity?'上限なし':yen(v)+'まで'}">${v===Infinity?'上限\nなし':v.toLocaleString('ja-JP')}</button>`).join('');
- $('budget').setAttribute('aria-valuetext',$('bv').textContent);
+ $('budget').value=S.budget;const b=BUDGETS[S.budget];$('bv').textContent=b===Infinity?'上限なし':yen(b)+'まで';$('budget').setAttribute('aria-valuetext',$('bv').textContent);
  $('budHint').textContent=hpNote||(shops.some(s=>!s.est)?'ホットペッパーに載っているお店は実際の予算、それ以外はジャンルごとの目安で絞ります。':'ジャンルごとの目安の金額で絞っています。お店ごとの値段ではありません。');
  $('nochain').checked=S.nochain;$('hpc').hidden=!S.key;
  $('sum').innerHTML=[['範囲',area.poly?'囲んだ範囲':RADII.find(x=>x[0]===S.r)?.[1]],['予算',b===Infinity?'上限なし':'〜'+yen(b)],['気分',MOODS.find(m=>m[0]===S.mood)[1]]].map(x=>`<span><small>${x[0]}</small><b>${x[1]}</b></span>`).join('');
@@ -1361,7 +1357,6 @@ const on=(id,k,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest(`
 on('kinds','k',v=>{S.kind=v;$('go').textContent='ガチャをまわす';render()});
 on('moods','m',v=>{S.mood=v;render()});
 on('genres','g',v=>{S.taste[v]={0:1,1:-1,'-1':0}[S.taste[v]||0];render()});
-on('ticks','b',v=>{S.budget=+v;render()});
 on('radii','r',v=>{S.r=+v;keep();setArea({...area,poly:null})});
 on('hist','i',v=>show(hist[v],true));
 on('hist','x',v=>{const[h]=hist.splice(v,1);if(h.id===cur){cur=null;$('result').hidden=true}save('hist',hist);drawPins();render()});
