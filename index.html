@@ -988,7 +988,7 @@ async function colorMap(){
  let gl,done=false;const fail=()=>{if(done)return;done=true;if(gl)try{gl.remove()}catch{}plainMap()};
  try{
   if(!/^http/.test(location.protocol))throw 0;
-  const st=fetch('lib/map-style.json?2').then(r=>{if(!r.ok)throw 0;return r.json()});st.catch(()=>{});
+  const st=fetch('lib/map-style.json?3').then(r=>{if(!r.ok)throw 0;return r.json()});st.catch(()=>{});
   await js('lib/maplibre-gl.js');await js('lib/leaflet-maplibre-gl.js');
   const m=L.maplibreGL({style:await st,localIdeographFontFamily:"'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif",attributionControl:{customAttribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}});
   gl=m;m.addTo(map);const g=m.getMaplibreMap(),t=setTimeout(fail,15000);
