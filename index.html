@@ -988,7 +988,7 @@ async function colorMap(){
  let gl,done=false;const fail=()=>{if(done)return;done=true;if(gl)try{gl.remove()}catch{}plainMap()};
  try{
   if(!/^http/.test(location.protocol))throw 0;
-  const st=fetch('lib/map-style.json').then(r=>{if(!r.ok)throw 0;return r.json()});st.catch(()=>{});
+  const st=fetch('lib/map-style.json?2').then(r=>{if(!r.ok)throw 0;return r.json()});st.catch(()=>{});
   await js('lib/maplibre-gl.js');await js('lib/leaflet-maplibre-gl.js');
   const m=L.maplibreGL({style:await st,localIdeographFontFamily:"'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif",attributionControl:{customAttribution:'<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}});
   gl=m;m.addTo(map);const g=m.getMaplibreMap(),t=setTimeout(fail,15000);
@@ -1005,7 +1005,7 @@ const km2=g=>{const k=111.32,c=Math.cos(g[0][0]*Math.PI/180);let s=0;for(let i=0
 const inArea=p=>area.poly?inside(p,area.poly):dist(area.c,p)<=S.r;
 
 function drawArea(fit=true){
- shape?.remove();const o={color:'#f4502a',weight:4,fillColor:'#f4502a',fillOpacity:.1,interactive:false};
+ shape?.remove();const o={color:'#f4502a',weight:4,fillColor:'#f4502a',fillOpacity:.05,interactive:false};
  shape=(area.poly?L.polygon(area.poly,o):L.circle(area.c,{...o,radius:S.r})).addTo(map);
  if(fit)map.fitBounds(shape.getBounds(),{paddingTopLeft:[16,map.getSize().y>420?120:104],paddingBottomRight:[16,20],maxZoom:17});
  $('radii').innerHTML=RADII.map(([r,t])=>`<button class="chip" data-r="${r}" aria-pressed="${!area.poly&&S.r===r}">${t}</button>`).join('');

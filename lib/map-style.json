@@ -83,7 +83,7 @@
      [
       "grass"
      ],
-     "#cdedc3",
+     "#c3eab6",
      [
       "sand"
      ],
@@ -106,7 +106,7 @@
    "source": "m",
    "source-layer": "park",
    "paint": {
-    "fill-color": "#c4eabb",
+    "fill-color": "#b5e6aa",
     "fill-opacity": 0.75
    }
   },
@@ -124,7 +124,7 @@
     "tunnel"
    ],
    "paint": {
-    "fill-color": "#9fdcf3"
+    "fill-color": "#8fd6f2"
    }
   },
   {
@@ -145,7 +145,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "#9fdcf3",
+    "line-color": "#8fd6f2",
     "line-width": [
      "interpolate",
      [
@@ -243,7 +243,7 @@
    "source": "m",
    "source-layer": "building",
    "paint": {
-    "fill-color": "#ece5dd",
+    "fill-color": "#efe7de",
     "fill-outline-color": "#e0d7cc",
     "fill-opacity": [
      "interpolate",
@@ -898,7 +898,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "#ffedc4",
+    "line-color": "#ffeab5",
     "line-width": [
      "interpolate",
      [
@@ -954,7 +954,7 @@
     "line-join": "round"
    },
    "paint": {
-    "line-color": "#ffe0a0",
+    "line-color": "#ffd98c",
     "line-width": [
      "interpolate",
      [
@@ -1279,21 +1279,130 @@
      "railway"
     ],
     [
-     "<=",
+     "!=",
      [
       "get",
-      "rank"
+      "class"
+     ],
+     "park"
+    ],
+    [
+     "!=",
+     [
+      "get",
+      "class"
+     ],
+     "garden"
+    ],
+    [
+     "!=",
+     [
+      "get",
+      "class"
+     ],
+     "bus"
+    ],
+    [
+     "match",
+     [
+      "get",
+      "subclass"
      ],
      [
-      "step",
+      "clinic",
+      "doctors",
+      "dentist",
+      "nursing_home",
+      "pharmacy",
+      "chemist"
+     ],
+     false,
+     true
+    ],
+    [
+     "any",
+     [
+      "match",
       [
-       "zoom"
+       "get",
+       "subclass"
       ],
-      6,
-      16,
-      14,
-      17,
-      60
+      [
+       "mall",
+       "department_store"
+      ],
+      true,
+      false
+     ],
+     [
+      "all",
+      [
+       "match",
+       [
+        "get",
+        "class"
+       ],
+       [
+        "town_hall",
+        "museum",
+        "art_gallery",
+        "attraction",
+        "castle",
+        "monument",
+        "zoo",
+        "aquarium",
+        "college",
+        "school",
+        "library",
+        "cinema",
+        "theatre",
+        "stadium",
+        "police",
+        "post",
+        "lodging",
+        "place_of_worship",
+        "hospital",
+        "golf",
+        "swimming_pool",
+        "harbor"
+       ],
+       true,
+       false
+      ],
+      [
+       "<=",
+       [
+        "get",
+        "rank"
+       ],
+       [
+        "step",
+        [
+         "zoom"
+        ],
+        25,
+        16,
+        80
+       ]
+      ]
+     ],
+     [
+      "all",
+      [
+       ">=",
+       [
+        "zoom"
+       ],
+       17
+      ],
+      [
+       "<=",
+       [
+        "get",
+        "rank"
+       ],
+       60
+      ]
      ]
     ]
    ],
@@ -1337,21 +1446,130 @@
      "railway"
     ],
     [
-     "<=",
+     "!=",
      [
       "get",
-      "rank"
+      "class"
+     ],
+     "park"
+    ],
+    [
+     "!=",
+     [
+      "get",
+      "class"
+     ],
+     "garden"
+    ],
+    [
+     "!=",
+     [
+      "get",
+      "class"
+     ],
+     "bus"
+    ],
+    [
+     "match",
+     [
+      "get",
+      "subclass"
      ],
      [
-      "step",
+      "clinic",
+      "doctors",
+      "dentist",
+      "nursing_home",
+      "pharmacy",
+      "chemist"
+     ],
+     false,
+     true
+    ],
+    [
+     "any",
+     [
+      "match",
       [
-       "zoom"
+       "get",
+       "subclass"
       ],
-      6,
-      16,
-      14,
-      17,
-      60
+      [
+       "mall",
+       "department_store"
+      ],
+      true,
+      false
+     ],
+     [
+      "all",
+      [
+       "match",
+       [
+        "get",
+        "class"
+       ],
+       [
+        "town_hall",
+        "museum",
+        "art_gallery",
+        "attraction",
+        "castle",
+        "monument",
+        "zoo",
+        "aquarium",
+        "college",
+        "school",
+        "library",
+        "cinema",
+        "theatre",
+        "stadium",
+        "police",
+        "post",
+        "lodging",
+        "place_of_worship",
+        "hospital",
+        "golf",
+        "swimming_pool",
+        "harbor"
+       ],
+       true,
+       false
+      ],
+      [
+       "<=",
+       [
+        "get",
+        "rank"
+       ],
+       [
+        "step",
+        [
+         "zoom"
+        ],
+        25,
+        16,
+        80
+       ]
+      ]
+     ],
+     [
+      "all",
+      [
+       ">=",
+       [
+        "zoom"
+       ],
+       17
+      ],
+      [
+       "<=",
+       [
+        "get",
+        "rank"
+       ],
+       60
+      ]
      ]
     ]
    ],
@@ -1496,52 +1714,6 @@
    "minzoom": 12
   },
   {
-   "id": "sd",
-   "type": "circle",
-   "source": "m",
-   "source-layer": "poi",
-   "filter": [
-    "all",
-    [
-     "has",
-     "name"
-    ],
-    [
-     "match",
-     [
-      "get",
-      "subclass"
-     ],
-     [
-      "station",
-      "halt",
-      "subway"
-     ],
-     true,
-     false
-    ]
-   ],
-   "paint": {
-    "circle-color": "#5a6acb",
-    "circle-radius": [
-     "interpolate",
-     [
-      "linear"
-     ],
-     [
-      "zoom"
-     ],
-     12,
-     3.5,
-     16,
-     6
-    ],
-    "circle-stroke-color": "#ffffff",
-    "circle-stroke-width": 2
-   },
-   "minzoom": 12
-  },
-  {
    "id": "sta",
    "type": "symbol",
    "source": "m",
@@ -1569,15 +1741,62 @@
    ],
    "layout": {
     "text-field": [
-     "coalesce",
+     "format",
+     "●",
+     {
+      "font-scale": 1.15
+     },
+     "\n",
+     {},
      [
-      "get",
-      "name:ja"
+      "case",
+      [
+       "==",
+       [
+        "slice",
+        [
+         "coalesce",
+         [
+          "get",
+          "name:ja"
+         ],
+         [
+          "get",
+          "name"
+         ]
+        ],
+        -1
+       ],
+       "駅"
+      ],
+      [
+       "coalesce",
+       [
+        "get",
+        "name:ja"
+       ],
+       [
+        "get",
+        "name"
+       ]
+      ],
+      [
+       "concat",
+       [
+        "coalesce",
+        [
+         "get",
+         "name:ja"
+        ],
+        [
+         "get",
+         "name"
+        ]
+       ],
+       "駅"
+      ]
      ],
-     [
-      "get",
-      "name"
-     ]
+     {}
     ],
     "text-font": [
      "Noto Sans Bold"
@@ -1591,15 +1810,24 @@
       "zoom"
      ],
      12,
-     12.5,
+     13,
      16,
-     16
+     17
     ],
-    "text-max-width": 8,
-    "text-anchor": "top",
-    "text-offset": [
-     0,
-     0.7
+    "text-max-width": 9,
+    "text-line-height": 1.05,
+    "text-padding": [
+     "interpolate",
+     [
+      "linear"
+     ],
+     [
+      "zoom"
+     ],
+     13,
+     40,
+     17,
+     16
     ],
     "symbol-sort-key": [
      "coalesce",
@@ -1612,8 +1840,8 @@
    },
    "paint": {
     "text-color": "#3d4aa6",
-    "text-halo-color": "rgba(255,255,255,.95)",
-    "text-halo-width": 1.6
+    "text-halo-color": "#ffffff",
+    "text-halo-width": 2
    },
    "minzoom": 12
   },
