@@ -878,6 +878,9 @@ dialog::backdrop{background:rgba(29,29,34,.4)}
 @keyframes up{from{transform:translateY(60px);opacity:0}}
 #toast{position:fixed;z-index:60;left:50%;bottom:96px;transform:translateX(-50%);width:max-content;max-width:92vw;margin:0;background:var(--ink);color:#fff;border-radius:22px;padding:10px 22px;font-size:15px;font-weight:700;box-shadow:var(--sh2)}
 /* 飛んでいくカプセル */
+/* 回している間：暗くして、マシンを大きく出す */
+#spot{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(24,18,16,.72);touch-action:none}
+#spot #machine{margin:0;width:min(80vw,380px,58svh);max-width:none}
 #stage{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
 #ball{position:absolute;left:0;top:0;width:90px;height:90px;margin:-45px;will-change:transform}
 #ball svg{width:100%;height:100%;overflow:visible}
@@ -969,6 +972,7 @@ dialog::backdrop{background:rgba(29,29,34,.4)}
 <dialog id="card" aria-label="お店の思い出"></dialog>
 <dialog id="info" aria-labelledby="iT"></dialog>
 <p id="toast" role="status" hidden></p>
+<div id="spot" hidden></div>
 <div id="stage" aria-hidden="true"></div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -1227,20 +1231,25 @@ async function roll(){
  const s=pick();if(!s)return;
  busy=true;$('go').disabled=true;endLasso();
  const c=COLOR[S.kind],h={...s,kind:S.kind,from:area.poly?'':`${area.label}から直線で約${Math.round(dist(area.c,[s.lat,s.lng])/10)*10}m`};
- const st=$('stage');
+ const st=$('stage'),sp=$('spot'),mc=$('machine');
  try{if(!calm()){
-  $('booth').scrollIntoView({block:innerWidth<700?'start':'nearest'});
+  // いまの場所から画面の真ん中へ、大きくしながら出す
+  const a=mc.getBoundingClientRect();$('booth').style.minHeight=$('booth').offsetHeight+'px';
+  sp.hidden=false;sp.append(mc);sp.animate({opacity:[0,1]},{duration:260});
+  const b=mc.getBoundingClientRect(),seen=a.bottom>0&&a.top<innerHeight;
+  await mc.animate([{transform:seen?`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width})`:'scale(.5)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.9,.25,1.08)'}).finished;
   for(let i=0;i<6;i++)tone(260+i*20,180,.06,'square',.05,i*.11);
   $('caps').classList.add('shake');
   turn+=360;await $('knob').animate([{transform:`rotate(${turn-360}deg)`},{transform:`rotate(${turn}deg)`}],{duration:850,easing:'cubic-bezier(.5,0,.3,1)'}).finished;
   $('caps').classList.remove('shake');
   // コロンと出てくる
-  const r=$('chute').getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+r.height/2,cx=innerWidth/2,cy=innerHeight/2;
+  const r=$('chute').getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+r.height/2,cx=innerWidth/2,cy=innerHeight/2,g=r.width/62;
   st.innerHTML=`<div id="ball">${capsule(c)}</div>`;const ball=$('ball'),T=(x,y,a,k)=>`translate(${x}px,${y}px) rotate(${a}deg) scale(${k})`;
   tone(500,160,.16,'triangle',.2);
-  await ball.animate([{transform:T(x0,y0-26,-90,.35)},{transform:T(x0,y0+6,0,.55),offset:.55},{transform:T(x0,y0-6,25,.55),offset:.78},{transform:T(x0,y0+4,40,.55)}],{duration:480,fill:'forwards'}).finished;
-  await ball.animate([{transform:T(x0,y0+4,40,.55)},{transform:T(cx,cy,720,1.9)}],{duration:480,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'}).finished;
-  await ball.animate([-10,10,-8,8,0].map(a=>({transform:T(cx,cy,720+a,1.9)})),{duration:360,fill:'forwards'}).finished;
+  await ball.animate([{transform:T(x0,y0-26*g,-90,.35*g)},{transform:T(x0,y0+6*g,0,.55*g),offset:.55},{transform:T(x0,y0-6*g,25,.55*g),offset:.78},{transform:T(x0,y0+4*g,40,.55*g)}],{duration:520,fill:'forwards'}).finished;
+  mc.animate({opacity:[1,0],transform:['none','scale(.88)']},{duration:340,fill:'forwards'});
+  await ball.animate([{transform:T(x0,y0+4*g,40,.55*g)},{transform:T(cx,cy,720,2.2)}],{duration:480,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'}).finished;
+  await ball.animate([-10,10,-8,8,0].map(a=>({transform:T(cx,cy,720+a,2.2)})),{duration:360,fill:'forwards'}).finished;
   // パカッ
   tone(660,1320,.12,'triangle',.16);tone(990,1980,.2,'triangle',.12,.1);
   ball.querySelector('[data-h=t]').animate({transform:['none','translateY(-46px) rotate(-14deg)'],opacity:[1,0]},{duration:380,fill:'forwards'});
@@ -1250,6 +1259,7 @@ async function roll(){
   focusOn(h);await sleep(1450);
   // ピューん
   await slip.animate({transform:['scale(1)','scale(.12)'],opacity:[1,.6]},{duration:200,easing:'ease-in',fill:'forwards'}).finished;slip.remove();
+  sp.animate({opacity:[1,0]},{duration:320,fill:'forwards'});
   ball.innerHTML=capsule(c);
   const m=$('map').getBoundingClientRect(),q=map.latLngToContainerPoint([s.lat,s.lng]),x1=m.left+q.x,y1=m.top+q.y,mx=(cx+x1)/2+(x1>cx?-40:120),my=Math.min(cy,y1)-innerHeight*.28;
   ball.getAnimations().forEach(a=>a.cancel());tone(420,2100,.5,'sine',.16);tone(2100,500,.28,'sine',.12,.45);
@@ -1259,7 +1269,7 @@ async function roll(){
    p<1?requestAnimationFrame(f):done()};requestAnimationFrame(f)});
   tone(200,90,.18,'triangle',.28);tone(1200,1800,.22,'sine',.1,.08);
  }}finally{
-  st.innerHTML='';busy=false;$('caps').classList.remove('shake');
+  st.innerHTML='';for(const x of[...sp.getAnimations(),...mc.getAnimations()])x.cancel();$('booth').append(mc);$('booth').style.minHeight='';sp.hidden=true;busy=false;$('caps').classList.remove('shake');
   hist=[h,...hist.filter(x=>x.id!==h.id)].slice(0,50);save('hist',hist);render();show(h,calm());$('go').textContent='もう1回まわす';
  }
 }
