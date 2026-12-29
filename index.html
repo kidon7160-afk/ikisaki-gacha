@@ -1483,7 +1483,7 @@ function drawRoute(){
  if(!R)return;const t=R.rt,h=R.h;
  let i=0;if(t){i=R.pos?t.st.findIndex(x=>x.at>R.s+6):0;if(i<0)i=t.st.length-1}
  const st=t?.st[i];
- $('rNext').innerHTML=R.done?`${arrow('goal')}<div><b>到着！</b><span>${esc(h.name)}は、このすぐ近くです</span></div>`:st?`${arrow(st.ic)}<div><b>${R.pos?mt(st.at-R.s)+'先':mt(t.len)}</b><span>${esc(st.tx)}</span></div>`:`${arrow('up')}<div><b>${R.err?'道順を出せません':'道順を調べています'}</b><span>${R.err?'下の案内を見てください':R.pos||R.from?'もう少し待ってください':'現在地の利用を許可してください'}</span></div>`;
+ $('rNext').innerHTML=R.done?`${arrow('goal')}<div><b>到着！</b><span>${esc(h.name)}は、このすぐ近くです</span></div>`:st?`${arrow(st.ic)}<div><b>${R.pos?mt(st.at-R.s)+'先':mt(t.len)}</b><span>${R.pos&&i===1&&R.s<20?'まず'+esc(t.st[0].tx.replace(/む(（|$)/,'み$1'))+'、':''}${esc(st.tx)}</span></div>`:`${arrow('up')}<div><b>${R.err?'道順を出せません':'道順を調べています'}</b><span>${R.err?'下の案内を見てください':R.pos||R.from?'もう少し待ってください':'現在地の利用を許可してください'}</span></div>`;
  if(t){const left=Math.max(0,t.len-(R.s||0)),sec=t.time*left/(t.len||1),mi=Math.max(1,Math.round(sec/60)),d=new Date(Date.now()+sec*1000);$('rSum').innerHTML=`${mi>=60?Math.floor(mi/60)+'時間'+(mi%60?mi%60+'分':''):mi+'分'}<small>${mt(left)}　${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}ごろ着</small>`}else $('rSum').textContent='';
  $('rSum').hidden=!t||R.done;if(!R.load&&R.msg)R.msg='';note(R.msg);
  $('rWay').hidden=R.done;$('rWay').innerHTML=WAYS.map(w=>`<button class="chip" data-w="${w[0]}" aria-pressed="${R.way===w[0]}">${w[1]}</button>`).join('');
