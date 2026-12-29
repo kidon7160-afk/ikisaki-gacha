@@ -692,7 +692,7 @@ button:disabled{cursor:not-allowed}
  #panel{overflow:visible;padding:12px 16px 116px;box-shadow:none;z-index:auto}
  #mapbox.wide{height:80svh}
  #panel>header{margin-bottom:8px}h1{font-size:18px}
- #kinds button{height:62px}#booth{padding:8px 0 2px;margin-top:12px}#go{margin-top:12px;height:54px}#stat{margin-top:8px;font-size:14px}#sum{margin-top:6px;padding:8px 6px}#panel #machine{max-width:134px;scroll-margin-top:calc(31svh + 12px)}
+ #kinds button{height:62px}#booth{padding:8px 0 2px;margin-top:12px}#go{margin-top:12px;height:54px}#stat{margin-top:8px;font-size:14px}#cond{margin-top:8px}#panel #machine{max-width:134px;scroll-margin-top:calc(31svh + 12px)}
 }
 /* 地図を広げる：パネルを下へしまう */
 #panel{background:#fff;transition:transform .32s cubic-bezier(.3,.7,.2,1);grid-column:2}
@@ -778,14 +778,25 @@ h1{font-size:clamp(20px,2.2vw,25px);white-space:nowrap}
 #kinds svg{color:var(--c)}
 #kinds button[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:var(--sh);font-size:14px}
 #kinds button[aria-pressed=true] svg{color:#fff}
-#sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-top:14px;padding:12px 6px;border-radius:20px;background:#fff;box-shadow:var(--sh);text-align:center}
-#sum small{display:block;font-size:13px;color:var(--mute);line-height:1.4}#sum b{display:block;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#cond{margin-top:14px;background:#fff;border-radius:24px;box-shadow:var(--sh);scroll-margin-top:16px}
+@media(max-width:699px){#cond{scroll-margin-top:calc(31svh + 12px)}}
+#sum{display:block;width:100%;padding:12px 16px 13px;border-radius:24px;text-align:left}
+#sum .hd{display:flex;align-items:center;gap:9px;font-size:16px;min-height:28px}
+#sum svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sum .ch{margin-left:auto;stroke:var(--mute);transition:transform .22s}#sum[aria-expanded=true] .ch{transform:rotate(180deg)}
+#sum .now{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;text-align:center}
+#sum .now>span{background:var(--fill);border-radius:12px;padding:5px 2px}#sum .now>.on{background:var(--tint);color:var(--deep)}
+#sum small{display:block;font-size:13px;line-height:1.35;color:var(--mute)}#sum .now b{display:block;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+#sum[aria-expanded=true] .now{display:none}
+#vCond{padding:0 16px 18px}#vCond details{background:var(--fill);box-shadow:none;margin-top:22px}#vCond details #key{background:#fff}
+#go2{position:sticky;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 78px);z-index:3;display:block;width:100%;height:52px;margin-top:24px;border-radius:26px;background:var(--c);color:#fff;font-weight:700;font-size:19px;box-shadow:var(--sh2)}
+@media(min-width:700px){#go2{bottom:-24px}}
+#go2:disabled{background:#e6e6ea;color:#696a73}
 #nav{position:fixed;z-index:20;bottom:max(14px,env(safe-area-inset-bottom,0px));right:20px;width:calc(min(430px,46vw) - 40px);display:flex;gap:4px;padding:7px;background:#fff;border-radius:30px;box-shadow:var(--sh2)}
 #nav button{flex:1;position:relative;height:54px;border-radius:23px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--mute);padding:0;transition:background-color .2s}
 #nav svg{width:23px;height:23px}#nav span{font-weight:700;font-size:13px;line-height:1.3;white-space:nowrap}
 #nav [aria-current]{background:var(--tint);color:var(--deep)}
 #colN{position:absolute;top:2px;left:calc(50% + 9px);min-width:20px;padding:0 5px;border-radius:10px;background:var(--deep);color:#fff;font-size:13px;line-height:20px}
-#cnt{font-size:15px;font-weight:700;color:var(--deep);background:var(--tint);border-radius:16px;padding:3px 14px}
 #map .leaflet-control-attribution a{color:var(--deep)}
 #shelf #nav{right:0;left:0;margin:auto;width:min(390px,calc(100vw - 32px))}
 @media(max-width:699px){#nav{left:16px;right:16px;width:auto}}
@@ -809,7 +820,7 @@ h1{font-size:clamp(20px,2.2vw,25px);white-space:nowrap}
 #result dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 16px;margin:12px 0 18px;font-size:15px}
 #result dt{color:var(--mute)}#result dd{margin:0;overflow-wrap:anywhere}
 #went,#again{margin:10px 6px 0 0}
-section{margin-top:28px}#vCond>section:first-child{margin-top:18px}
+section{margin-top:28px}#vCond>section:first-child{margin-top:6px}
 section h2{font-size:16px;margin-bottom:10px}
 .hint{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.6}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
@@ -908,7 +919,7 @@ dialog::backdrop{background:rgba(29,29,34,.4)}
   <button id="grow" aria-label="地図を広げる"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
  </div>
  <main id="panel">
-  <header><h1 id="ttl">いきさきガチャ</h1><output id="cnt" hidden></output></header>
+  <header><h1>いきさきガチャ</h1></header>
   <div id="vGacha">
   <div id="kinds" role="group" aria-label="目的"></div>
   <article id="result" aria-live="polite" hidden></article>
@@ -929,19 +940,22 @@ dialog::backdrop{background:rgba(29,29,34,.4)}
   <p id="stat" role="status"></p>
   <div id="fix" class="row" hidden><button class="btn main" id="retry">もう一度読み込む</button><button class="btn" id="demo">サンプルで遊ぶ</button></div>
 
-  <button id="sum" aria-label="条件を変える"></button>
-  <section id="histBox" hidden><h2>これまでに出たお店</h2><ul id="hist"></ul><p class="hint">ここにあるお店は、ほかの候補があるうちは出ません。履歴を消しても、棚の写真は残ります。</p><button class="btn" id="clear" style="margin-top:8px">履歴を全部消す</button></section>
-  </div>
+  <div id="cond">
+  <button id="sum" aria-expanded="false" aria-controls="vCond"><span class="hd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.6"/><circle cx="9" cy="16" r="2.6"/></svg><b>条件を絞る</b><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><span class="now" id="sumv"></span></button>
   <div id="vCond" hidden>
   <section><h2>範囲の広さ</h2><div class="chips" id="radii"></div><p class="hint" id="areaHint"></p></section>
   <section><h2><label for="budget">予算（1人）</label><output id="bv" for="budget"></output></h2><input id="budget" type="range" min="0" max="8" step="1"><div id="ticks" aria-hidden="true"><span>500円</span><span>8,000円以上</span></div><p class="hint" id="budHint"></p></section>
   <section><h2>いまの気分</h2><div class="chips" id="moods"></div><p class="hint">気分に合うお店が出やすくなります。</p></section>
   <section><h2>好み</h2><div class="chips" id="genres"></div><p class="hint">押すたびに「好き（出やすい）」→「なし（出ない）」→「ふつう」と切り替わります。数字はお店の数です。</p>
    <label class="check"><input type="checkbox" id="nochain">チェーン店は出さない</label></section>
+  <button id="go2">ガチャをまわす</button>
   <details><summary>予算を正確にする（ホットペッパー連携）</summary>
    <p class="hint">リクルートWEBサービスで無料のAPIキーを取り、ここに貼ると、お店ごとの予算・写真・営業時間が使えます。キーはこの端末のブラウザにだけ保存されます。</p>
    <input id="key" type="text" aria-label="ホットペッパーのAPIキー" placeholder="APIキー" autocomplete="off" spellcheck="false">
    <div class="row" style="padding-bottom:12px"><button class="btn main" id="saveKey">保存して読み込む</button><a class="btn" href="https://webservice.recruit.co.jp/" target="_blank" rel="noopener">キーを取りに行く</a></div></details>
+  </div>
+  </div>
+  <section id="histBox" hidden><h2>これまでに出たお店</h2><ul id="hist"></ul><p class="hint">ここにあるお店は、ほかの候補があるうちは出ません。履歴を消しても、棚の写真は残ります。</p><button class="btn" id="clear" style="margin-top:8px">履歴を全部消す</button></section>
   </div>
   <footer>お店データ：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span id="hpc" hidden>、Powered by <a href="https://webservice.recruit.co.jp/" target="_blank" rel="noopener">ホットペッパーグルメ Webサービス</a></span>。閉店や休業が反映されていないことがあります。行く前に営業を確認してください。道順：<a href="https://valhalla.openstreetmap.de/" target="_blank" rel="noopener">Valhalla（FOSSGIS）</a>。道案内を使うと、道順を計算するために現在地がこのサービスに送られます。</footer>
  </main>
@@ -956,7 +970,6 @@ dialog::backdrop{background:rgba(29,29,34,.4)}
 </div>
 <nav id="nav" aria-label="メニュー">
  <button data-v="gacha" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M7.500 9a5 5 0 0 1 3-2.500"/></svg><span>ガチャ</span></button>
- <button data-v="cond"><svg viewBox="0 0 24 24"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.600"/><circle cx="9" cy="16" r="2.600"/></svg><span>条件</span></button>
  <button data-v="col" id="colBtn"><svg viewBox="0 0 24 24"><circle cx="7.500" cy="7" r="3.500"/><circle cx="16.500" cy="7" r="3.500"/><path d="M3 13.500h18M3 20h18"/></svg><span>コレクション</span><b id="colN">0</b></button>
 </nav>
 <input type="file" id="photo" accept="image/*" hidden><input type="file" id="bkin" accept=".json,application/json" hidden>
@@ -1178,13 +1191,12 @@ function setBig(on,fast){
 }
 function tab(v){
  if(big)setBig(false);
- $('vGacha').hidden=v==='cond';$('vCond').hidden=$('cnt').hidden=v!=='cond';$('ttl').textContent=v==='cond'?'条件':'いきさきガチャ';mark(v);
+ mark(v);
  if(innerWidth<700)scrollTo(0,0);else $('panel').scrollTop=0;
 }
 const mark=v=>$('nav').querySelectorAll('button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
 function show(h,pan){
  if(big)setBig(false,true);
- if($('vGacha').hidden)tab('gacha');
  cur=h.id;drawPins();const rows=[['ジャンル',h.genre]];
  rows.push(['予算',h.price?h.price:h.hi===0?'無料':`${yen(h.lo)}〜${yen(h.hi)}くらい（ジャンルからの目安）`]);
  if(h.hours)rows.push(['営業時間',h.hp?h.hours:jaHours(h.hours)]);
@@ -1208,10 +1220,11 @@ function render(){
  $('budget').value=S.budget;const b=BUDGETS[S.budget];$('bv').textContent=b===Infinity?'上限なし':yen(b)+'まで';$('budget').setAttribute('aria-valuetext',$('bv').textContent);
  $('budHint').textContent=hpNote||(shops.some(s=>!s.est)?'ホットペッパーに載っているお店は実際の予算、それ以外はジャンルごとの目安で絞ります。':'ジャンルごとの目安の金額で絞っています。お店ごとの値段ではありません。');
  $('nochain').checked=S.nochain;$('hpc').hidden=!S.key;
- $('sum').innerHTML=[['範囲',area.poly?'囲んだ範囲':RADII.find(x=>x[0]===S.r)?.[1]],['予算',b===Infinity?'上限なし':'〜'+yen(b)],['気分',MOODS.find(m=>m[0]===S.mood)[1]]].map(x=>`<span><small>${x[0]}</small><b>${x[1]}</b></span>`).join('');
+ const lk=Object.values(S.taste).filter(Boolean).length+(S.nochain?1:0);
+ $('sumv').innerHTML=[['範囲',area.poly?'囲んだ所':RADII.find(x=>x[0]===S.r)?.[1],0],['予算',b===Infinity?'上限なし':'〜'+yen(b),b!==Infinity],['気分',MOODS.find(m=>m[0]===S.mood)[1],S.mood!=='any'],['好み',lk?lk+'つ':'指定なし',lk]].map(x=>`<span${x[2]?' class="on"':''}><small>${x[0]}</small><b>${x[1]}</b></span>`).join('');
  const n=pool().length,where=area.poly?'囲んだ範囲':area.label+'のまわり',kn=KINDS.find(k=>k[0]===S.kind)[1];
- $('cnt').textContent=state==='ok'?`${n}件`:state==='load'?'読み込み中':'0件';
- $('go').disabled=busy||state!=='ok'||!n;
+ $('go').disabled=$('go2').disabled=busy||state!=='ok'||!n;
+ $('go2').textContent=state==='load'?'お店を探しています…':n&&state==='ok'?`${n}件からガチャをまわす`:'合うお店がありません';
  $('stat').textContent=state==='load'?`${where}のお店をカプセルに詰めています…`:state==='err'?'お店データを読み込めませんでした。少し待ってからもう一度読み込んでください。':state==='big'?'範囲が広すぎます。もう少し小さく囲んでください。':n?`${demo?'サンプルのお店':where+'の'+kn} ${n}件が入っています`:shops.some(s=>s.kinds.includes(S.kind))?'条件に合うお店がありません。予算や好みをゆるめてください。':`${where}に${kn}のお店が見つかりません。範囲を広げてください。`;
  $('fix').hidden=state!=='err';
  $('histBox').hidden=!hist.length;
@@ -1229,7 +1242,7 @@ let turn=0;
 async function roll(){
  if($('go').disabled||busy)return;
  const s=pick();if(!s)return;
- busy=true;$('go').disabled=true;endLasso();
+ busy=true;$('go').disabled=true;endLasso();openCond(false);
  const c=COLOR[S.kind],h={...s,kind:S.kind,from:area.poly?'':`${area.label}から直線で約${Math.round(dist(area.c,[s.lat,s.lng])/10)*10}m`};
  const st=$('stage'),sp=$('spot'),mc=$('machine');
  try{if(!calm()){
@@ -1356,7 +1369,9 @@ function openCard(id){
  d.dataset.id=id;if(!d.open)d.showModal();d.scrollTop=0;
 }
 $('nav').onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(!v||busy)return;if(v==='col')return openShelf();if($('shelf').open)$('shelf').close();tab(v)};
-$('shelf').onclose=()=>{document.body.append($('nav'));mark($('vCond').hidden?'gacha':'cond')};$('sum').onclick=()=>busy||tab('cond');
+$('shelf').onclose=()=>{document.body.append($('nav'));mark('gacha')};const openCond=on=>{$('vCond').hidden=!on;$('sum').setAttribute('aria-expanded',on)};
+$('sum').onclick=()=>{if(busy)return;const on=$('vCond').hidden;openCond(on);if(on)$('cond').scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'})};
+$('go2').onclick=()=>{if(!$('go').disabled)roll()};
 $('shX').onclick=()=>$('shelf').close();
 $('card').onclick=e=>{if(e.target===$('card'))$('card').close()};
 $('toys').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const id=b.dataset.t;if(col.has(id))openCard(id);else{const h=hist.find(x=>x.id===id);if(h)askPhoto(h)}};
